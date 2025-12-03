@@ -1,4 +1,5 @@
 
+
 using ECommerce.Domin.Contracts;
 using ECommerce.Persistence.Data.DataSeed;
 using ECommerce.Persistence.Data.DbContexts;
@@ -38,13 +39,13 @@ namespace ECommerce.Web
             builder.Services.AddScoped<IDataInitilizer, DataIntilizer>();
             builder.Services.AddAutoMapper(X => X.AddProfile<ProductProfile>());
             builder.Services.AddAutoMapper(X => X.AddProfile<BasketProfile>());
-            builder.Services.AddScoped<IProductService , ProductService>();
+            builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             builder.Services.AddSingleton<IConnectionMultiplexer>(O =>
-              {
+            {
                 return ConnectionMultiplexer.Connect(builder.Configuration.GetConnectionString("RedisConnection")!);
-              });
+            });
 
             builder.Services.AddScoped<IBasketRepository, BasketRepository>();
             builder.Services.AddScoped<IBasketService, BasketService>();
@@ -53,7 +54,7 @@ namespace ECommerce.Web
 
             builder.Services.Configure<ApiBehaviorOptions>(options =>
             {
-              options.InvalidModelStateResponseFactory = ApiResponseFactory.GenerateApiValiddtionResponse;
+                options.InvalidModelStateResponseFactory = ApiResponseFactory.GenerateApiValiddtionResponse;
             });
 
 
@@ -88,14 +89,14 @@ namespace ECommerce.Web
 
             app.UseAuthorization();
 
-
+ 
             app.MapControllers();
 
             app.Run();
-
+ 
             Console.WriteLine("Asss");
 
         }
     }
 }
-    
+
