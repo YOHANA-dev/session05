@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace ECommerce.Services
 {
     public class CacheService : ICacheService
-    {
+    {   
         private readonly ICacheRepository _cacheRepository;
 
         public CacheService(ICacheRepository cacheRepository) 

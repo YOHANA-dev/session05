@@ -8,10 +8,10 @@ namespace ECommerce.Shared
 {
     public enum ProductSortingOptions
     {
-        NameAs = 1,
-        NameDes = 2,
-        PriceAs= 3,
-        PriceDes =4,
+        NameAsc = 1,
+        NameDesc = 2,
+        PriceAsc= 3,
+        PriceDesc =4,
 
     }
 }
